@@ -1,0 +1,1 @@
+-isystem "E:/Quest/demoC/build/_deps/vorbis-src/include" -isystem "E:/Quest/demoC/build/_deps/ogg-src/include" -isystem "E:/Quest/demoC/build/_deps/ogg-build/include"

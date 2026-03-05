@@ -1,0 +1,14 @@
+# Target labels
+ vorbis-populate
+# Source files and their labels
+E:/Quest/demoC/build/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate
+E:/Quest/demoC/build/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate-complete.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-build.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-configure.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-download.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-install.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-mkdir.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-patch.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-test.rule
+E:/Quest/demoC/build/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/vorbis-populate-update.rule

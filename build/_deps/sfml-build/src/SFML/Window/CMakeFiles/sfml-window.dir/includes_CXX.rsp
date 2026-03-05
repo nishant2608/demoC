@@ -1,0 +1,1 @@
+-I"E:/Quest/demoC/build/_deps/sfml-src/src" -isystem "E:/Quest/demoC/build/_deps/sfml-src/include" -isystem "E:/Quest/demoC/build/_deps/sfml-src/extlibs/headers/glad/include" -isystem "E:/Quest/demoC/build/_deps/sfml-src/extlibs/headers/vulkan"
