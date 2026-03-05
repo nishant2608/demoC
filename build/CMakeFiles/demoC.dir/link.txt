@@ -1,3 +1,0 @@
-"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\demoC.dir/objects.a
-C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\demoC.dir/objects.a @CMakeFiles\demoC.dir\objects1.rsp
-C:\msys64\ucrt64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\demoC.dir/objects.a -Wl,--no-whole-archive -o bin\demoC.exe -Wl,--out-implib,libdemoC.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\demoC.dir\linkLibs.rsp
