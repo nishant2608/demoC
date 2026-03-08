@@ -1,10 +1,10 @@
 #include <iostream>
-#include "Examples/CollisionBalls.cpp"
+#include "Examples/LinearDemo.cpp"
 using namespace std;
 
 int main() {
     cout<<"Start of Program"<<endl;
-    drawCollisionBalls();
+    drawLinearDemo();
 
     return 0;
 
