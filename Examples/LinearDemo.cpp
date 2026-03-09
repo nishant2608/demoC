@@ -21,9 +21,9 @@ void drawLinearDemo(){
         ball->set_velocity(Vector2(40,35));
         world->addRigidBody(ball);
 
-        Rectangle* rect = new Rectangle(60,40);
+        Rectangle* rect = new Rectangle(50,20);
         RigidBody* box = new RigidBody(0.5,rect,Vector2(800,20+80*i));
-        box->set_velocity(Vector2(-45,-60+12*i));
+        box->set_velocity(Vector2(0,0));
         world->addRigidBody(box);
     }
 

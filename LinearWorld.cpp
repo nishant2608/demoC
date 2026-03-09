@@ -2,6 +2,7 @@
 // #include <SFML/Audio.hpp>
 #include <chrono>
 #include <vector>
+#include <set>
 #include <iostream>
 #include "RigidBody.h"
 #include "Shapes/Circle.h"
@@ -9,12 +10,14 @@
 
 class LinearWorld
 {
-private:
+protected:
     float length;
     float width;
     float restitution;
     std::vector<RigidBody *> bodies{};
+    std::set<RigidBody*> collidingBodies{};
 
+private:
     bool detectCollisionCircles(RigidBody *b1, RigidBody *b2)
     {
         Vector2 dist = (b1->get_position() - b2->get_position());
@@ -55,7 +58,9 @@ private:
     void handleCollisionCircles(RigidBody *b1, RigidBody *b2)
     {
         if (detectCollisionCircles(b1, b2))
-        {
+        {   
+            collidingBodies.insert(b1);
+            collidingBodies.insert(b2);
             resolveCollisionCircles(b1, b2);
         }
     }
@@ -70,21 +75,25 @@ private:
         {
             v1.set_x(0.0f - restitution * v1.get_x());
             b1->set_velocity(v1);
+            collidingBodies.insert(b1);
         }
         else if (x - c1->get_Radius() <= 0 && v1.get_x() < 0)
         {
             v1.set_x(0.0f - restitution * v1.get_x());
             b1->set_velocity(v1);
+            collidingBodies.insert(b1);
         }
         if (y + c1->get_Radius() >= width && v1.get_y() > 0)
         {
             v1.set_y(0.0f - restitution * v1.get_y());
             b1->set_velocity(v1);
+            collidingBodies.insert(b1);
         }
         else if (y - c1->get_Radius() <= 0 && v1.get_y() < 0)
         {
             v1.set_y(0.0f - restitution * v1.get_y());
             b1->set_velocity(v1);
+            collidingBodies.insert(b1);
         }
     }
 
@@ -105,11 +114,14 @@ private:
         float cx = ball->get_position().get_x();
         float cy = ball->get_position().get_y();
         Vector2 closest = Vector2(clamp(cx, minX, maxX), clamp(cy, minY, maxY));
+        // IMPORTANT: case of centre inside rectangle not handled yet.
         Vector2 dist = closest - ball->get_position();
         if (dist.magnitude() > r)
         {
             return;
         }
+        collidingBodies.insert(ball);
+        collidingBodies.insert(box);
         float penetration = r - dist.magnitude();
         dist = dist / dist.magnitude();
         float k_factor = ball->get_inverse_mass() / (ball->get_inverse_mass() + box->get_inverse_mass());
@@ -151,6 +163,9 @@ private:
         {
             return; // No collision
         }
+
+        collidingBodies.insert(box1);
+        collidingBodies.insert(box2);
 
         // Calculate overlap on each axis
         float overlapLeft = max1X - min2X;
@@ -227,12 +242,14 @@ private:
         {
             v.set_x(0.0f - restitution * v.get_x());
             box->set_velocity(v);
+            collidingBodies.insert(box);
         }
         // Left wall collision
         else if (minX <= 0 && v.get_x() < 0)
         {
             v.set_x(0.0f - restitution * v.get_x());
             box->set_velocity(v);
+            collidingBodies.insert(box);
         }
 
         // Top wall collision
@@ -240,15 +257,16 @@ private:
         {
             v.set_y(0.0f - restitution * v.get_y());
             box->set_velocity(v);
+            collidingBodies.insert(box);
         }
         // Bottom wall collision
         else if (minY <= 0 && v.get_y() < 0)
         {
             v.set_y(0.0f - restitution * v.get_y());
             box->set_velocity(v);
+            collidingBodies.insert(box);
         }
     }
-
 public:
     LinearWorld(float l, float w, float e) : length(l), width(w), restitution(e) {};
 
@@ -274,6 +292,7 @@ public:
 
     void update(float delta)
     {
+        collidingBodies.clear();
         for (int i = 0; i < bodies.size(); i++)
         {
             bodies[i]->update(delta);

@@ -58,13 +58,16 @@ void Vector2::rotate(const float theta) {
 
 float Vector2::cosine(const Vector2& vec)const {
     float dot_p = this->x * vec.get_x() + this->y * vec.get_y();
+    if(this->magnitude() < 0.0001f || vec.magnitude()<0.0001f) return 1;
     dot_p = dot_p/this->magnitude();
     dot_p = dot_p/vec.magnitude();
     return dot_p;
 }
 
 Vector2 Vector2::projection(const Vector2& vec)const{
-    Vector2 unit = vec/vec.magnitude();
+    float mag = vec.magnitude();
+    if (mag < 0.0001f) return Vector2(0, 0);  // Prevent division by zero
+    Vector2 unit = vec / mag;
     unit = unit * this->magnitude() * cosine(vec);
     return unit;
 }
